@@ -34,3 +34,5 @@ Reunión semanal conmigo mismo, en contra de la mediocridad
 - [ ] Hacer ejercicio, limpiarle a los gatos y sacar la basura🔁 every week on Friday 
 - [ ] Lavar la ropa🔁 every week on Saturday 
 - [ ] Meditar, Leer 🔁 every day
+
+
