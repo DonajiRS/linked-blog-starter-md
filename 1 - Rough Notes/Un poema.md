@@ -1,6 +1,10 @@
- Fecha:  22-09-2026 11:36
- Tags: [[Poesía]][[Personas]]
- 
+---
+creado: 2026-09-22
+tipo: poema
+estado: semilla
+temas:
+  - "[[Poesía]]"
+  - "[[Personas]]"
 ---
 Hoy quería escribir algo
 sin vueltas ni complejos,

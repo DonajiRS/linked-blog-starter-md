@@ -1,6 +1,10 @@
- Fecha:  22-07-2026 12:59
- Tags: [[Poesía]]
- 
+---
+creado: 2026-07-22
+tipo: poema
+estado: semilla
+temas:
+  - "[[Poesía]]"
+  - "[[Conformidad y rumbo]]"
 ---
 Esta conformidad me esta acabando
 la anestesia de la comodidad me tiene mal

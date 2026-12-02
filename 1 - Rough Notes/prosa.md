@@ -1,6 +1,9 @@
- Fecha:  21-07-2026 17:10
- Tags: [[Poesía]]
- 
+---
+creado: 2026-07-21
+tipo: poema
+estado: semilla
+temas:
+  - "[[Poesía]]"
 ---
 Tengo ganas de volverte loca
 de volverme loco besando tu boca

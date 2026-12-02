@@ -1,6 +1,9 @@
- Fecha:  06-08-2026 16:22
- Tags: [[Poesía]]
- 
+---
+creado: 2026-08-06
+tipo: poema
+estado: semilla
+temas:
+  - "[[Poesía]]"
 ---
 inundado de dudas, cuestiones sin aparente respuesta
 pensando que tanto de todo esto va ser a cuesta 

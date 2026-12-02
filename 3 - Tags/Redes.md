@@ -1,0 +1,13 @@
+---
+tipo: etiqueta
+---
+# Redes
+
+> Escribe aquí en 2-3 líneas qué significa este tema para ti y qué buscas entender.
+
+## Notas
+```dataview
+TABLE tipo, estado, creado
+FROM [[]] AND !"5 - Template"
+SORT creado DESC
+```

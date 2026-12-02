@@ -1,8 +1,10 @@
- Fecha:  10-06-2026 10:44
- Tags:[[Poesía]]
- 
 ---
-
+creado: 2026-06-10
+tipo: poema
+estado: pulido
+temas:
+  - "[[Poesía]]"
+---
 -Extrañaba nuestras conversaciones 
 -Entonces porque dejaste de escribirme?
 -Creo que no sabia que decir

@@ -1,5 +1,10 @@
-[[Folia]], [[Ideas]]
-
+---
+creado: 2026-05-29
+tipo: idea
+estado: borrador
+temas:
+  - "[[Folia]]"
+  - "[[Git2/3 - Tags/Ideas]]"
 ---
 # Folia 101
 3 Modelos:

@@ -1,6 +1,7 @@
- Fecha:  02-10-2026 13:26
- Tags:
- 
+---
+creado: 2026-10-02
+tipo: nota
+estado: semilla
 ---
 Homes assistant 
 domotizar la casa, planearlo 

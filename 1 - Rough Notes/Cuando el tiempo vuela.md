@@ -1,6 +1,10 @@
- Fecha:  22-07-2026 11:23
- Tags: [[Poesía]]
- 
+---
+creado: 2026-07-22
+tipo: poema
+estado: semilla
+temas:
+  - "[[Poesía]]"
+  - "[[Tiempo y escritura]]"
 ---
 Cuando el tiempo avanza 
 y no alcanzas a percatarte 

@@ -1,5 +1,10 @@
-[[Git2/3 - Tags/Trabajo]]
-
+---
+creado: 2026-05-26
+tipo: trabajo
+estado: borrador
+temas:
+  - "[[Git2/3 - Tags/Trabajo]]"
+---
 	Cuentas por cobrar | Ingresos | Egresos | Clientes con mas ventas | Margenes de ventas | Productos mas vendidos | Productos con mejor margen | Mapa de identifiación de cobertura | 
 
 Productos - Para obtener las claves de los productos y relacionarlo con cada producto, costo 

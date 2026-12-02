@@ -37,7 +37,9 @@
 		{"id":"865dd9b7c83628d6","type":"text","text":"Rino ceros design tela \nhttps://www.tiktok.com/@boceto3d/video/7522682249196752134\n\nhttps://www.tiktok.com/@boceto3d/video/7525274187741564166","x":-929,"y":-826,"width":267,"height":113},
 		{"id":"538b6ad1c4603dd5","type":"file","file":"Git2/Images/Pasted image 20260630180024.png","x":680,"y":-464,"width":265,"height":249},
 		{"id":"a77e4ce3f2f4f854","type":"file","file":"Git2/Images/Pasted image 20260630180113.png","x":683,"y":-189,"width":262,"height":203},
-		{"id":"2a906e3693d529da","x":-929,"y":-494,"width":250,"height":60,"color":"4","type":"text","text":"# Cafe vivero"}
+		{"id":"2a906e3693d529da","type":"text","text":"# Cafe vivero","x":-929,"y":-494,"width":250,"height":60,"color":"4"},
+		{"id":"6007a6f7932249a7","type":"file","file":"Git2/Images/Pasted image 20261201163657.png","x":-929,"y":-389,"width":226,"height":400},
+		{"id":"b5aeb3d3119435b1","type":"link","url":"https://thangs.com/designer/Geoshape/3d-model/Umea%20-%20floor%20lamp%20in%20scandi%2Fboho%20style-1126279","x":-703,"y":60,"width":318,"height":322}
 	],
 	"edges":[
 		{"id":"185c14d97174a037","fromNode":"72a88680a32b7956","fromSide":"bottom","toNode":"78a0e83da7227bc3","toSide":"top"},

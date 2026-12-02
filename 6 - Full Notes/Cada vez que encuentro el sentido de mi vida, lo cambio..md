@@ -1,5 +1,10 @@
-[[Reflexión]]
-
+---
+creado: 2026-06-08
+tipo: ensayo
+estado: pulido
+temas:
+  - "[[Reflexión]]"
+  - "[[Tiempo y escritura]]"
 ---
 Como esperas terminar por encontrar las respuestas a preguntas que no entiendes?
 No te das cuenta? que das vueltas y vueltas intentando encontrar respuestas a preguntas que nunca hiciste?

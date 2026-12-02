@@ -1,3 +1,5 @@
+> 🧭 [[Índice]] · 🌱 semillas, borradores y mapas temáticos
+
 # Pendientes
 ---
 Reunión semanal conmigo mismo, en contra de la mediocridad

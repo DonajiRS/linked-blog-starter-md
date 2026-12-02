@@ -1,6 +1,11 @@
- Fecha:  29-06-2026 16:06
- Tags:[[Mini-essay]], [[Tener y ser - Erich Fromm]]
- 
+---
+creado: 2026-06-29
+tipo: ensayo
+estado: borrador
+temas:
+  - "[[Mini-essay]]"
+  - "[[Tener y ser - Erich Fromm]]"
+  - "[[Tener y ser]]"
 ---
 Cuando se trata de la vida contemporánea, se pueden percibir los tintes lúgubres que el sistema que nos gobierna a traído consigo, el aroma de la podredumbre nos impregna hasta dejarnos sin olfato, hasta lograr que no percibamos el mal olor, gracias a la costumbre.
 Porque es fácil aceptar una realidad con la cual te sientes "satisfecho", cuando la conformidad mermo en tu mente y sientes que no hace falta hacer nada mas, cuando las ideas que se suponía tenias, solamente son atisbos de un deseo rellenado por las redes que nos atraparon, nos estudiaron y ahora nos conocen mejor que nosotros mismos, al menos eso es lo que dicen, pero no es verdad, ellos creen que nos conocen, pero solo nos entienden, y ese es el verdadero problema, comprenden las cosas que les hacen falta para vendernos la realidad que desean crear, para deshacerse de nuestra sed de revolución y  cambio, para mantenernos sedados como diría Huxley, con nuestras dosis diarias de soma, vigilados como Orwell predijo, aunque sin necesitar del autoritarismo, somos esclavos, que decidimos serlo a diario, porque se supone que eso es lo que todos queremos, cierto?.

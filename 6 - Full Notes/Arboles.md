@@ -1,5 +1,10 @@
-[[Poesía]]
-
+---
+creado: 2026-05-26
+tipo: poema
+estado: pulido
+temas:
+  - "[[Poesía]]"
+---
 Y cuando el último árbol caiga
 Y solo concreto quede
 nos rodearan los espejismos 

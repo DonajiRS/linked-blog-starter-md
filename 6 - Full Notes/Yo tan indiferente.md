@@ -1,6 +1,9 @@
- Fecha:  11-06-2026 13:57
- Tags:[[Poesía]]
- 
+---
+creado: 2026-06-11
+tipo: poema
+estado: pulido
+temas:
+  - "[[Poesía]]"
 ---
 Yo tan indiferente, con la vida chirriándome entre los dientes, sin entender que se siente, agotado por querer sentirme, por no sentirme ajeno
 Tu tan intensa, con las emociones tan cercas, sensible como nadie, completamente honesta

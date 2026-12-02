@@ -1,4 +1,11 @@
-[[Poesía]]
+---
+creado: 2026-05-04
+tipo: poema
+estado: pulido
+temas:
+  - "[[Poesía]]"
+  - "[[Tiempo y escritura]]"
+---
 No tengo tiempo
 Pero tampoco priza 
 Porque el que a la carrera va 

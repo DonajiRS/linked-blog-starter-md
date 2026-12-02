@@ -1,6 +1,9 @@
- Fecha:  30-09-2026 16:25
- Tags: [[Poesía]]
- 
+---
+creado: 2026-09-30
+tipo: poema
+estado: semilla
+temas:
+  - "[[Poesía]]"
 ---
 El placer del tacto
 de sentir tus manos sobre mi piel

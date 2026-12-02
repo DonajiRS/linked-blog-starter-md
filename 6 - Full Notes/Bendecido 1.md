@@ -1,5 +1,10 @@
-[[Poesía]]
-
+---
+creado: 2026-05-04
+tipo: poema
+estado: pulido
+temas:
+  - "[[Poesía]]"
+---
 Que bello fin de semana
 Desde la bella velada 
 Con mi enamorada

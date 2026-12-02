@@ -1,3 +1,8 @@
+---
+creado: 2026-06-08
+tipo: nota
+estado: pulido
+---
 Cada vez que miro al cielo 
 El color tan bello 
 Me recuerda tu nombre 

@@ -1,3 +1,8 @@
+---
+creado: 2026-05-06
+tipo: nota
+estado: borrador
+---
 ### Sociedad, Política y Filosofía
 
 - **El mito de Sísifo** - Albert Camus
