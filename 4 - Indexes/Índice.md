@@ -3,6 +3,12 @@ tipo: mapa
 ---
 # Índice
 
+> 🧭 [[Panel de revisión]] — proyectos, ideas olvidadas y pendientes
+
+## Proyectos
+- 🚀 Activos: [[Proyecto Folia]] · [[Ensayo Tener y ser]] · [[Mejoras del sistema de cartas porte]]
+- Todos en `0 - Proyectos` · nuevo con *Plantilla - Proyecto*
+
 ## Mapas temáticos
 - [[Tener y ser]]
 - [[Tiempo y escritura]]
@@ -35,7 +41,7 @@ SORT creado DESC
 ## 🔗 Notas sueltas (sin enlaces hacia ellas)
 ```dataview
 LIST
-FROM "1 - Rough Notes" OR "6 - Full Notes"
+FROM "Git2/1 - Rough Notes" OR "Git2/6 - Full Notes"
 WHERE length(file.inlinks) = 0
 SORT file.name
 ```
