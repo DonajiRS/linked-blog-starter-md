@@ -8,6 +8,6 @@ tipo: etiqueta
 ## Notas
 ```dataview
 TABLE tipo, estado, creado
-FROM [[]] AND !"Git2/5 - Template"
+FROM [[]] AND !"5 - Template"
 SORT creado DESC
 ```

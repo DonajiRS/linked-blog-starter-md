@@ -8,12 +8,12 @@ cssclasses:
 ```dataviewjs
 // ================== Configuración ==================
 const RUTAS = {
-  ideas: "Git2/1 - Rough Notes",
-  proyectos: "Git2/0 - Proyectos",
-  plantillaProyecto: "Git2/5 - Template/Plantilla - Proyecto.md",
-  plantillaRevision: "Git2/5 - Template/Plantilla - Revisión semanal.md",
-  diario: "Git2/Diario",
-  pendientes: "Git2/Pendientes.md",
+  ideas: "1 - Rough Notes",
+  proyectos: "0 - Proyectos",
+  plantillaProyecto: "5 - Template/Plantilla - Proyecto.md",
+  plantillaRevision: "5 - Template/Plantilla - Revisión semanal.md",
+  diario: "Diario",
+  pendientes: "Pendientes.md",
 };
 const ICONOS = { personal: "🌿", escritura: "🪶", trabajo: "💼", casa: "🏠" };
 
@@ -79,7 +79,7 @@ for (const [ico, txt, fn] of acciones) {
 }
 
 // ================== Datos ==================
-const notas = dv.pages('"Git2"').where(p =>
+const notas = dv.pages().where(p =>
   !p.file.path.includes("5 - Template") && !p.file.path.includes(".trash") &&
   !["mapa", "etiqueta", "tareas"].includes(p.tipo));
 const escritos = notas.where(p => ["ensayo", "poema", "idea", "estudio", "nota", "diario"].includes(p.tipo));
@@ -157,7 +157,7 @@ if (!notaHoy || !habHoy.length) {
 > [!todo]+ ✅ Pendientes ([[Pendientes|ver todo]])
 > ```tasks
 > not done
-> path includes Git2/Pendientes.md
+> path regex matches /^Pendientes\.md$/
 > description regex matches /\S/
 > is not recurring
 > group by heading
@@ -166,13 +166,87 @@ if (!notaHoy || !habHoy.length) {
 > ```
 
 ```dataviewjs
+// ================== ✨ Para crear: choque de ideas + pregunta del día ==================
+await dv.view("Scripts/ideas-comun");
+const { pool, preguntas, azar, crearNota, fragmento } = window.ideas;
+const root = dv.container;
+const IDEAS = "1 - Rough Notes";
+const hoyStr = window.moment().format("YYYY-MM-DD");
+const abrir = (el, path) => el.addEventListener("click", e => { e.stopPropagation(); app.workspace.openLinkText(path, "", false); });
+const boton = (padre, txt, fn) => { const b = padre.createEl("button", { cls: "hd-btn", text: txt }); b.addEventListener("click", fn); return b; };
+
+root.createEl("div", { cls: "pr-title", text: "✨ Para crear" });
+const cols = root.createDiv({ cls: "hd-cols" });
+
+// ---------- Choque de ideas ----------
+const choque = cols.createDiv({ cls: "hd-panel" });
+const notas = pool(dv).where(p => p.tipo != "diario").array();
+const temasDe = p => new Set([].concat(p.temas ?? []).map(t => String(t?.path ?? t)));
+let tirada = 0;
+const elegir = () => {
+  const r = azar(`${hoyStr}#${tirada}`);
+  const a = notas[Math.floor(r() * notas.length)];
+  const ta = temasDe(a);
+  let otras = notas.filter(b => b.file.path != a.file.path && ![...temasDe(b)].some(x => ta.has(x)));
+  if (!otras.length) otras = notas.filter(b => b.file.path != a.file.path);
+  return [a, otras[Math.floor(r() * otras.length)]];
+};
+const pintarChoque = async () => {
+  choque.empty();
+  choque.createDiv({ cls: "hd-panel-title", text: "🔀 Choque de ideas" });
+  choque.createDiv({ cls: "pr-small", text: "Dos notas tuyas que no se conocen. ¿Qué tienen en común? ¿Qué nace si las juntas?" });
+  if (notas.length < 2) return;
+  const [a, b] = elegir();
+  const par = choque.createDiv({ cls: "hd-pair" });
+  for (const [i, n] of [a, b].entries()) {
+    if (i == 1) par.createDiv({ cls: "hd-plus", text: "+" });
+    const c = par.createDiv({ cls: "hd-idea" });
+    c.createDiv({ cls: "pr-name", text: n.file.name });
+    c.createDiv({ cls: "pr-small", text: n.tipo ?? "" });
+    const frag = c.createDiv({ cls: "hd-frag" });
+    fragmento(n.file.path, 140).then(t => frag.setText(t));
+    abrir(c, n.file.path);
+  }
+  const acc = choque.createDiv({ cls: "hd-actions" });
+  boton(acc, "🔀 Otra combinación", () => { tirada++; pintarChoque(); });
+  boton(acc, "🌱 Crear semilla con este choque", () => crearNota(IDEAS, `Choque - ${a.file.name} + ${b.file.name}`,
+    `---\ncreado: ${hoyStr}\ntipo: idea\nestado: semilla\ntemas:\n  - "[[${a.file.name}]]"\n  - "[[${b.file.name}]]"\n---\n` +
+    `Choque entre [[${a.file.name}]] y [[${b.file.name}]].\n\n## ¿Qué tienen en común?\n- \n\n## ¿Qué pasa si las junto?\n- \n\n## ¿Qué idea nueva sale de aquí?\n- \n`));
+};
+await pintarChoque();
+
+// ---------- Pregunta del día ----------
+const caja = cols.createDiv({ cls: "hd-panel" });
+const todas = await preguntas(dv);
+const largas = todas.filter(q => q.texto.split(" ").length >= 6);
+const qs = [...largas, ...todas.filter(q => !largas.includes(q))];
+let qi = largas.length ? Math.floor(azar(`${hoyStr}?`)() * largas.length) : 0;
+const pintarPregunta = () => {
+  caja.empty();
+  caja.createDiv({ cls: "hd-panel-title", text: "❓ Pregunta del día" });
+  caja.createDiv({ cls: "pr-small", text: `Una de las ${qs.length} preguntas que te has hecho al escribir. ¿Ya tienes respuesta?` });
+  if (!qs.length) { caja.createDiv({ cls: "pr-empty", text: "Aún no hay preguntas en tus notas." }); return; }
+  const q = qs[qi % qs.length];
+  caja.createDiv({ cls: "hd-question", text: q.texto });
+  const fuente = caja.createDiv({ cls: "pr-small hd-source", text: `— de “${q.nombre}”` });
+  abrir(fuente, q.path);
+  const acc = caja.createDiv({ cls: "hd-actions" });
+  boton(acc, "🔀 Otra pregunta", () => { qi = (qi + 1 + Math.floor(Math.random() * (qs.length - 1))) % qs.length; pintarPregunta(); });
+  boton(acc, "✍️ Escribir sobre esto", () => crearNota(IDEAS, `Respuesta - ${q.texto.replace(/[¿?]/g, "").slice(0, 60)}`,
+    `---\ncreado: ${hoyStr}\ntipo: ensayo\nestado: semilla\ntemas:\n  - "[[${q.nombre}]]"\n---\n> ${q.texto}\n> — [[${q.nombre}]]\n\n`));
+  const ver = boton(acc, "📚 Todas", () => app.workspace.openLinkText("Banco de preguntas", "", false));
+};
+pintarPregunta();
+```
+
+```dataviewjs
 // ================== Utilidades ==================
 const root = dv.container;
 const hoy = dv.date("today");
 const abrir = (el, path) => el.addEventListener("click", () => app.workspace.openLinkText(path, "", false));
 const seccion = (padre, txt) => padre.createEl("div", { cls: "pr-title", text: txt });
 const rel = d => d.setLocale("es").toRelative();
-const notas = dv.pages('"Git2"').where(p =>
+const notas = dv.pages().where(p =>
   !p.file.path.includes("5 - Template") && !p.file.path.includes(".trash") &&
   !["mapa", "etiqueta", "tareas"].includes(p.tipo));
 
@@ -244,8 +318,8 @@ if (pulidas.length) {
 // ================== Explorar ==================
 seccion(root, "🗺️ Explorar");
 const ex = root.createDiv({ cls: "pr-chips" });
-const mapas = dv.pages('"Git2/4 - Indexes"').where(p => p.tipo == "mapa").sort(p => p.file.name);
+const mapas = dv.pages('"4 - Indexes"').where(p => p.tipo == "mapa").sort(p => p.file.name);
 for (const m of mapas) { const c = ex.createDiv({ cls: "pr-chip" }); c.setText("🧭 " + m.file.name); abrir(c, m.file.path); }
-const leyendo = dv.pages('"Git2/2 - Source Material"').where(p => p.lectura == "leyendo");
+const leyendo = dv.pages('"2 - Source Material"').where(p => p.lectura == "leyendo");
 for (const l of leyendo) { const c = ex.createDiv({ cls: "pr-chip pr-muted" }); c.setText("📖 " + l.file.name); abrir(c, l.file.path); }
 ```

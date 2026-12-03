@@ -1,5 +1,5 @@
 // Sección de hábitos de una nota diaria: agrega las casillas del día (una sola vez) y muestra el avance.
-await dv.view("Git2/Scripts/habitos-comun");
+await dv.view("Scripts/habitos-comun");
 const { leerLista, tocaHoy, HEADING } = window.habitos;
 const pagina = dv.current();
 const fecha = dv.luxon.DateTime.fromISO(pagina.file.name);

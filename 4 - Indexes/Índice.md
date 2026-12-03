@@ -41,7 +41,7 @@ SORT creado DESC
 ## 🔗 Notas sueltas (sin enlaces hacia ellas)
 ```dataview
 LIST
-FROM "Git2/1 - Rough Notes" OR "Git2/6 - Full Notes"
+FROM "1 - Rough Notes" OR "6 - Full Notes"
 WHERE length(file.inlinks) = 0
 SORT file.name
 ```

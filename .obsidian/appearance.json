@@ -1,0 +1,7 @@
+{
+  "cssTheme": "Minimal",
+  "showRibbon": true,
+  "enabledCssSnippets": [
+    "panel-revision"
+  ]
+}

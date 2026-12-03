@@ -3,7 +3,7 @@ creado: 2026-05-26
 tipo: trabajo
 estado: borrador
 temas:
-  - "[[Git2/3 - Tags/Trabajo]]"
+  - "[[3 - Tags/Trabajo]]"
 ---
 	Cuentas por cobrar | Ingresos | Egresos | Clientes con mas ventas | Margenes de ventas | Productos mas vendidos | Productos con mejor margen | Mapa de identifiación de cobertura | 
 

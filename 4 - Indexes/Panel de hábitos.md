@@ -10,7 +10,7 @@ cssclasses:
 > Se calcula con tus notas diarias. Un día sin nota diaria cuenta como fallado en los hábitos que tocaban. Hoy no cuenta en los porcentajes hasta que termine. Lista de hábitos: [[Hábitos]].
 
 ```dataviewjs
-await dv.view("Git2/Scripts/habitos-comun");
+await dv.view("Scripts/habitos-comun");
 const { leerLista, tocaHoy, limpiar, HEADING, DIARIO } = window.habitos;
 const RANGO = 30;          // días que se analizan
 const root = dv.container;

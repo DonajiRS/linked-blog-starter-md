@@ -1,2 +1,14 @@
-.obsidian
-**/**.DS_Store
+# Configuración propia de cada dispositivo (no se comparte)
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/workspaces.json
+.obsidian/cache
+.obsidian/plugins/*/data.json.bak
+.obsidian/plugins/smart-connections/.smart-env/
+.obsidian/plugins/omnisearch/cache/
+.smart-env/
+.trash/
+
+# Sistema
+**/.DS_Store
+Thumbs.db

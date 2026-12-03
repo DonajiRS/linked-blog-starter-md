@@ -4,7 +4,7 @@ tipo: diario
 ---
 ## 🔁 Hábitos
 ```dataviewjs
-await dv.view("Git2/Scripts/habitos-dia")
+await dv.view("Scripts/habitos-dia")
 ```
 
 ## ✅ Hoy

@@ -10,7 +10,7 @@ cssclasses:
 
 ```dataviewjs
 // ---------- Configuración ----------
-const CARPETA = "Git2/0 - Proyectos";
+const CARPETA = "0 - Proyectos";
 const MAX_ACTIVOS = 3;
 const DIAS_OLVIDO = 30;
 const DIAS_ACTIVIDAD = 7;
@@ -25,7 +25,7 @@ const pausa = proyectos.where(p => ["en pausa", "algún día"].includes(estado(p
 const cerrados = proyectos.where(p => ["terminado", "descartado"].includes(estado(p))).sort(p => p.file.mtime, "desc");
 const vencido = p => p.revisar && dv.date(p.revisar) && dv.date(p.revisar) <= hoy;
 const vencidos = proyectos.where(p => vencido(p) && !["terminado", "descartado"].includes(estado(p)));
-const notas = dv.pages('"Git2"').where(p => !p.file.path.includes("5 - Template") && !p.file.path.includes(".trash"));
+const notas = dv.pages().where(p => !p.file.path.includes("5 - Template") && !p.file.path.includes(".trash"));
 const semillas = notas
   .where(p => p.estado == "semilla" && p.creado && dv.date(p.creado) && dv.date(p.creado) <= hoy.minus({ days: DIAS_OLVIDO }))
   .sort(p => dv.date(p.creado), "asc");

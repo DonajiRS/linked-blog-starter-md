@@ -2,7 +2,7 @@
 creado: 2026-09-10
 tipo: trabajo
 temas:
-  - "[[Git2/3 - Tags/Trabajo|Trabajo]]"
+  - "[[3 - Tags/Trabajo|Trabajo]]"
 ---
 Limpiar los datos de la empresa para conseguir analizarlos correctamente 
 

@@ -3,7 +3,7 @@ creado: 2026-05-06
 tipo: idea
 estado: semilla
 temas:
-  - "[[Git2/3 - Tags/Ideas]]"
+  - "[[3 - Tags/Ideas]]"
 ---
 Clarificar los espacios necesarios para la convivencia en una vivienda
 ## Espacios imprescindibles en una vivienda  

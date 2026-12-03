@@ -1,7 +1,7 @@
-// Funciones compartidas de hábitos. Se carga con: await dv.view("Git2/Scripts/habitos-comun")
+// Funciones compartidas de hábitos. Se carga con: await dv.view("Scripts/habitos-comun")
 // Deja en window.habitos: { leerLista, tocaHoy, limpiar, HEADING, CONFIG, DIARIO }
-const CONFIG = "Git2/Hábitos.md";
-const DIARIO = "Git2/Diario";
+const CONFIG = "Hábitos.md";
+const DIARIO = "Diario";
 const HEADING = "🔁 Hábitos";
 const DIAS = { lun: 1, mar: 2, mie: 3, mié: 3, jue: 4, vie: 5, sab: 6, sáb: 6, dom: 7 };
 

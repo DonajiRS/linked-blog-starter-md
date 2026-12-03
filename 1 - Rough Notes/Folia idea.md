@@ -4,7 +4,7 @@ tipo: idea
 estado: borrador
 temas:
   - "[[Folia]]"
-  - "[[Git2/3 - Tags/Ideas]]"
+  - "[[3 - Tags/Ideas]]"
 ---
 # Folia 101
 3 Modelos:
