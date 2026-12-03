@@ -66,6 +66,7 @@ const acciones = [
       await app.vault.create(ruta, rellenar(txt, "Revisión semanal"));
       app.workspace.openLinkText(ruta, "", false);
   }],
+  ["📊", "Hábitos", () => app.workspace.openLinkText("Panel de hábitos", "", false)],
   ["🧭", "Panel de revisión", () => app.workspace.openLinkText("Panel de revisión", "", false)],
   ["🗺️", "Índice", () => app.workspace.openLinkText("Índice", "", false)],
 ];
@@ -123,17 +124,33 @@ for (const p of activos) {
   body.createDiv({ cls: "pr-next" + (sig ? "" : " pr-missing"), text: sig ? `→ ${sig}` : "⚠️ Falta el siguiente paso" });
 }
 
-// ================== Rutina de hoy ==================
-const diaEn = ahora.clone().locale("en").format("dddd");
-const rutina = pendientesPage ? pendientesPage.file.tasks.where(t =>
-  t.text.includes("🔁") && (t.text.includes(`on ${diaEn}`) || /every day/.test(t.text))) : [];
-seccion(`☀️ Rutina de hoy (${ahora.clone().locale("es").format("dddd")})`);
-const rut = root.createDiv({ cls: "pr-chips" });
-if (!rutina.length) rut.createDiv({ cls: "pr-empty", text: "Nada programado para hoy." });
-for (const r of rutina) {
-  const c = rut.createDiv({ cls: "pr-chip" });
-  c.setText(r.text.replace(/🔁.*$/, "").trim());
-  abrir(c, RUTAS.pendientes);
+// ================== Hábitos de hoy ==================
+const rutaHoy = `${RUTAS.diario}/${ahora.format("YYYY-MM-DD")}.md`;
+const notaHoy = dv.page(rutaHoy);
+seccion(`🔁 Hábitos de hoy (${ahora.clone().locale("es").format("dddd")}) · toca para marcar`);
+const hb = root.createDiv({ cls: "pr-chips" });
+const habHoy = notaHoy ? notaHoy.file.tasks.where(t => t.section?.subpath == "🔁 Hábitos") : [];
+if (!notaHoy || !habHoy.length) {
+  const b = hb.createEl("button", { cls: "hd-btn", text: notaHoy ? "📅 Abrir la nota de hoy para generar tus hábitos" : "📅 Crear la nota de hoy para marcar tus hábitos" });
+  b.addEventListener("click", () => notaHoy ? app.workspace.openLinkText(rutaHoy, "", false) : app.commands.executeCommandById("daily-notes"));
+} else {
+  const hechos = habHoy.where(t => t.completed).length;
+  hb.createDiv({ cls: "pr-chip pr-muted", text: `${hechos} de ${habHoy.length}` });
+  for (const t of habHoy) {
+    const c = hb.createDiv({ cls: "pr-chip" + (t.completed ? " hd-done" : "") });
+    c.setText((t.completed ? "✓ " : "○ ") + t.text.replace(/[✅]\s*\d{4}-\d{2}-\d{2}/u, "").trim());
+    c.addEventListener("click", async () => {
+      const f = app.vault.getAbstractFileByPath(rutaHoy);
+      await app.vault.process(f, data => {
+        const lineas = data.split("\n");
+        const l = lineas[t.line] ?? "";
+        lineas[t.line] = /^\s*- \[ \]/.test(l) ? l.replace("- [ ]", "- [x]") : l.replace(/- \[[xX]\]/, "- [ ]");
+        return lineas.join("\n");
+      });
+    });
+  }
+  const ver = hb.createDiv({ cls: "pr-chip pr-muted", text: "📊 Panel de hábitos" });
+  abrir(ver, "Panel de hábitos");
 }
 ```
 
