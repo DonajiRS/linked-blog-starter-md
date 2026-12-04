@@ -21,7 +21,7 @@ const ICONOS = { personal: "🌿", escritura: "🪶", trabajo: "💼", casa: "�
 const root = dv.container;
 const ahora = window.moment();
 const hoy = dv.date("today");
-const abrir = (el, path) => el.addEventListener("click", () => app.workspace.openLinkText(path, "", false));
+const abrir = (el, path) => el.addEventListener("click", () => app.workspace.openLinkText(path, "", false, { state: { mode: "source", source: false } }));
 const seccion = txt => root.createEl("div", { cls: "pr-title", text: txt });
 const nombreLibre = async (carpeta, base) => {
   let n = `${carpeta}/${base}.md`, i = 2;
@@ -36,7 +36,13 @@ const crear = async (carpeta, base, contenido) => {
   if (!app.vault.getAbstractFileByPath(carpeta)) await app.vault.createFolder(carpeta);
   const ruta = await nombreLibre(carpeta, base);
   await app.vault.create(ruta, contenido);
-  await app.workspace.openLinkText(ruta, "", false);
+  await app.workspace.openLinkText(ruta, "", false, { state: { mode: "source", source: false } });
+  // Modo edición con el cursor al final (si no, hereda el modo lectura de Home)
+  { const leaf = app.workspace.getMostRecentLeaf?.() ?? app.workspace.activeLeaf;
+    const v = leaf?.getViewState();
+    if (v?.type == "markdown" && v.state?.mode == "preview") await leaf.setViewState({ ...v, state: { ...v.state, mode: "source", source: false } });
+    const ed = leaf?.view?.editor;
+    if (ed) { ed.focus(); ed.setCursor({ line: ed.lastLine(), ch: ed.getLine(ed.lastLine()).length }); } }
 };
 const desdePlantilla = async (plantilla, carpeta, base) => {
   const f = app.vault.getAbstractFileByPath(plantilla);
@@ -54,17 +60,17 @@ head.createDiv({ cls: "hd-date", text: ahora.clone().locale("es").format("dddd D
 // ================== Acciones rápidas ==================
 const acciones = [
   ["🌱", "Nueva idea", () => crear(RUTAS.ideas, "Nueva idea",
-      `---\ncreado: ${ahora.format("YYYY-MM-DD")}\ntipo: idea\nestado: semilla\ntemas: \n---\n`)],
+      `---\ncreado: ${ahora.format("YYYY-MM-DD")}\ntipo: idea\nestado: semilla\ntemas: \n---\n## La idea\n\n\n## ¿Por qué me interesa?\n\n\n## Siguiente paso\n- \n`)],
   ["🚀", "Nuevo proyecto", () => desdePlantilla(RUTAS.plantillaProyecto, RUTAS.proyectos, "Nuevo proyecto")],
-  ["📅", "Nota de hoy", () => app.commands.executeCommandById("daily-notes")],
+  ["📅", "Nota de hoy", () => (app.commands.executeCommandById("daily-notes"), setTimeout(() => { const l = app.workspace.getMostRecentLeaf?.() ?? app.workspace.activeLeaf; const v = l?.getViewState(); if (v?.type == "markdown" && v.state?.mode == "preview") l.setViewState({ ...v, state: { ...v.state, mode: "source", source: false } }); }, 400))],
   ["🗓️", "Revisión semanal", async () => {
       const ruta = `${RUTAS.diario}/Revisión semanal ${ahora.format("GGGG-[W]WW")}.md`;
-      if (app.vault.getAbstractFileByPath(ruta)) return app.workspace.openLinkText(ruta, "", false);
+      if (app.vault.getAbstractFileByPath(ruta)) return app.workspace.openLinkText(ruta, "", false, { state: { mode: "source", source: false } });
       const f = app.vault.getAbstractFileByPath(RUTAS.plantillaRevision);
       const txt = f ? await app.vault.read(f) : "";
       if (!app.vault.getAbstractFileByPath(RUTAS.diario)) await app.vault.createFolder(RUTAS.diario);
       await app.vault.create(ruta, rellenar(txt, "Revisión semanal"));
-      app.workspace.openLinkText(ruta, "", false);
+      app.workspace.openLinkText(ruta, "", false, { state: { mode: "source", source: false } });
   }],
   ["📊", "Hábitos", () => app.workspace.openLinkText("Panel de hábitos", "", false)],
   ["🧭", "Panel de revisión", () => app.workspace.openLinkText("Panel de revisión", "", false)],
@@ -132,7 +138,7 @@ const hb = root.createDiv({ cls: "pr-chips" });
 const habHoy = notaHoy ? notaHoy.file.tasks.where(t => t.section?.subpath == "🔁 Hábitos") : [];
 if (!notaHoy || !habHoy.length) {
   const b = hb.createEl("button", { cls: "hd-btn", text: notaHoy ? "📅 Abrir la nota de hoy para generar tus hábitos" : "📅 Crear la nota de hoy para marcar tus hábitos" });
-  b.addEventListener("click", () => notaHoy ? app.workspace.openLinkText(rutaHoy, "", false) : app.commands.executeCommandById("daily-notes"));
+  b.addEventListener("click", () => notaHoy ? app.workspace.openLinkText(rutaHoy, "", false, { state: { mode: "source", source: false } }) : (app.commands.executeCommandById("daily-notes"), setTimeout(() => { const l = app.workspace.getMostRecentLeaf?.() ?? app.workspace.activeLeaf; const v = l?.getViewState(); if (v?.type == "markdown" && v.state?.mode == "preview") l.setViewState({ ...v, state: { ...v.state, mode: "source", source: false } }); }, 400)));
 } else {
   const hechos = habHoy.where(t => t.completed).length;
   hb.createDiv({ cls: "pr-chip pr-muted", text: `${hechos} de ${habHoy.length}` });
@@ -172,7 +178,7 @@ const { pool, preguntas, azar, crearNota, fragmento } = window.ideas;
 const root = dv.container;
 const IDEAS = "1 - Rough Notes";
 const hoyStr = window.moment().format("YYYY-MM-DD");
-const abrir = (el, path) => el.addEventListener("click", e => { e.stopPropagation(); app.workspace.openLinkText(path, "", false); });
+const abrir = (el, path) => el.addEventListener("click", e => { e.stopPropagation(); app.workspace.openLinkText(path, "", false, { state: { mode: "source", source: false } }); });
 const boton = (padre, txt, fn) => { const b = padre.createEl("button", { cls: "hd-btn", text: txt }); b.addEventListener("click", fn); return b; };
 
 root.createEl("div", { cls: "pr-title", text: "✨ Para crear" });
@@ -243,7 +249,7 @@ pintarPregunta();
 // ================== Utilidades ==================
 const root = dv.container;
 const hoy = dv.date("today");
-const abrir = (el, path) => el.addEventListener("click", () => app.workspace.openLinkText(path, "", false));
+const abrir = (el, path) => el.addEventListener("click", () => app.workspace.openLinkText(path, "", false, { state: { mode: "source", source: false } }));
 const seccion = (padre, txt) => padre.createEl("div", { cls: "pr-title", text: txt });
 const rel = d => d.setLocale("es").toRelative();
 const notas = dv.pages().where(p =>

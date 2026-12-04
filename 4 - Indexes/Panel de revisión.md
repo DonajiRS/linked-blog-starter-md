@@ -37,7 +37,7 @@ const recientes = notas
 
 // ---------- Utilidades ----------
 const root = dv.container;
-const abrir = (el, path) => el.addEventListener("click", () => app.workspace.openLinkText(path, "", false));
+const abrir = (el, path) => el.addEventListener("click", () => app.workspace.openLinkText(path, "", false, { state: { mode: "source", source: false } }));
 const titulo = txt => root.createEl("div", { cls: "pr-title", text: txt });
 const vacio = (padre, txt) => padre.createEl("div", { cls: "pr-empty", text: txt });
 const areaDe = p => { const a = String(p.area ?? "").toLowerCase().trim(); return ICONOS[a] ? a : "otra"; };

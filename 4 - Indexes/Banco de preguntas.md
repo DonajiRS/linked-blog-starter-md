@@ -20,7 +20,7 @@ const grupos = {};
 for (const q of qs) (grupos[q.nombre] ??= []).push(q);
 for (const nombre of Object.keys(grupos).sort((a, b) => a.localeCompare(b, "es"))) {
   const t = root.createEl("div", { cls: "pr-title hd-click", text: "📝 " + nombre });
-  t.addEventListener("click", () => app.workspace.openLinkText(grupos[nombre][0].path, "", false));
+  t.addEventListener("click", () => app.workspace.openLinkText(grupos[nombre][0].path, "", false, { state: { mode: "source", source: false } }));
   const lista = root.createDiv({ cls: "pr-activity" });
   for (const q of grupos[nombre]) {
     const r = lista.createDiv({ cls: "pr-row" });
@@ -31,7 +31,7 @@ for (const nombre of Object.keys(grupos).sort((a, b) => a.localeCompare(b, "es")
       crearNota("1 - Rough Notes", `Respuesta - ${q.texto.replace(/[¿?]/g, "").slice(0, 60)}`,
         `---\ncreado: ${hoyStr}\ntipo: ensayo\nestado: semilla\ntemas:\n  - "[[${q.nombre}]]"\n---\n> ${q.texto}\n> — [[${q.nombre}]]\n\n`);
     });
-    r.addEventListener("click", () => app.workspace.openLinkText(q.path, "", false));
+    r.addEventListener("click", () => app.workspace.openLinkText(q.path, "", false, { state: { mode: "source", source: false } }));
   }
 }
 ```

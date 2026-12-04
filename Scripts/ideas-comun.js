@@ -80,7 +80,13 @@ async function crearNota(carpeta, base, contenido) {
   let ruta = `${carpeta}/${seguro}.md`, i = 2;
   while (app.vault.getAbstractFileByPath(ruta)) ruta = `${carpeta}/${seguro} ${i++}.md`;
   await app.vault.create(ruta, contenido);
-  await app.workspace.openLinkText(ruta, "", false);
+  await app.workspace.openLinkText(ruta, "", false, { state: { mode: "source", source: false } });
+  // Modo edición con el cursor al final (si no, hereda el modo lectura de Home)
+  { const leaf = app.workspace.getMostRecentLeaf?.() ?? app.workspace.activeLeaf;
+    const v = leaf?.getViewState();
+    if (v?.type == "markdown" && v.state?.mode == "preview") await leaf.setViewState({ ...v, state: { ...v.state, mode: "source", source: false } });
+    const ed = leaf?.view?.editor;
+    if (ed) { ed.focus(); ed.setCursor({ line: ed.lastLine(), ch: ed.getLine(ed.lastLine()).length }); } }
 }
 
 window.ideas = { ...(window.ideas ?? {}), pool, preguntas, azar, crearNota, fragmento };
