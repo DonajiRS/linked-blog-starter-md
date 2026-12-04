@@ -50,6 +50,17 @@ if (!fechas.length) {
   for (let d = desde; d <= hoy; d = d.plus({ days: 1 })) dias.push(d);
   const pasados = dias.filter(d => d < hoy);
 
+  // Cumplimiento en un periodo [ini, fin): sin hoy y sin días antes del primer registro
+  const periodo = (ini, fin, solo) => {
+    let t = 0, h = 0;
+    const a = dv.luxon.DateTime.max(ini, inicioReg), b = dv.luxon.DateTime.min(fin, hoy);
+    for (let d = a; d < b; d = d.plus({ days: 1 }))
+      for (const n of (solo ? [solo] : nombres)) { const e = estado(n, d); if (e != "libre") { t++; if (e == "hecho") h++; } }
+    return { t, h, pct: t ? Math.round(h / t * 100) : null };
+  };
+  const iniSem = hoy.startOf("week"), iniMes = hoy.startOf("month");
+  const fmtPct = p => p == null ? "—" : p + "%";
+
   const stats = nombres.map(n => {
     let tocaba = 0, hechos = 0;
     for (const d of pasados) { const e = estado(n, d); if (e != "libre") { tocaba++; if (e == "hecho") hechos++; } }
@@ -68,7 +79,8 @@ if (!fechas.length) {
       if (e == "libre") continue;
       if (e == "hecho") { cur++; mejor = Math.max(mejor, cur); } else if (!d.hasSame(hoy, "day")) cur = 0;
     }
-    return { n, tocaba, hechos, pct: tocaba ? Math.round(hechos / tocaba * 100) : null, racha, mejor, hoy: estado(n, hoy) };
+    return { n, tocaba, hechos, pct: tocaba ? Math.round(hechos / tocaba * 100) : null, racha, mejor, hoy: estado(n, hoy),
+      sem: periodo(iniSem, hoy, n).pct, mes: periodo(iniMes, hoy, n).pct };
   });
 
   // ---------- Indicadores ----------
@@ -83,6 +95,33 @@ if (!fechas.length) {
   kpi("Mejor racha actual", top ? top.racha : 0, top && top.racha ? " · " + top.n : "");
   kpi("Días sin nota", pasados.filter(d => !registro[d.toISODate()]).length, "", "var(--text-muted)");
 
+  // ---------- Esta semana / Este mes ----------
+  titulo("📊 Esta semana y este mes (sin contar hoy)");
+  const comp = root.createDiv({ cls: "pr-kpis" });
+  const tarjeta = (label, p, ant, nombreAnt) => {
+    const k = comp.createDiv({ cls: "pr-kpi" });
+    k.createDiv({ cls: "pr-kpi-label", text: label });
+    const v = k.createDiv({ cls: "pr-kpi-value", text: fmtPct(p.pct) });
+    if (p.pct != null) { v.style.color = color(p.pct); v.createEl("small", { text: ` · ${p.h} de ${p.t}` }); }
+    let txt = p.t ? "" : "Sin días registrados todavía";
+    let col = "var(--text-muted)";
+    if (ant && p.pct != null) {
+      if (ant.pct == null) txt = `Sin datos de ${nombreAnt} para comparar`;
+      else {
+        const dif = p.pct - ant.pct;
+        txt = dif == 0 ? `= igual que ${nombreAnt}` : `${dif > 0 ? "▲" : "▼"} ${Math.abs(dif)} pts vs ${nombreAnt} (${ant.pct}%)`;
+        if (dif) col = dif > 0 ? "var(--color-green)" : "var(--color-red)";
+      }
+    }
+    if (txt) k.createDiv({ cls: "pr-small", text: txt }).style.color = col;
+  };
+  const pSem = periodo(iniSem, hoy), semAnt = periodo(iniSem.minus({ weeks: 1 }), iniSem);
+  const pMes = periodo(iniMes, hoy), mesAnt = periodo(iniMes.minus({ months: 1 }), iniMes);
+  tarjeta("Esta semana", pSem, semAnt, "la semana pasada");
+  tarjeta("Semana pasada", semAnt);
+  tarjeta(`Este mes · ${hoy.setLocale("es").toFormat("LLLL")}`, pMes, mesAnt, "el mes pasado");
+  tarjeta("Mes pasado", mesAnt);
+
   // ---------- Ranking: de lo que más fallas a lo que menos ----------
   titulo(`📉 Dónde fallas más (últimos ${pasados.length} días)`);
   const lista2 = root.createDiv({ cls: "hb-list" });
@@ -91,7 +130,7 @@ if (!fechas.length) {
     const row = lista2.createDiv({ cls: "hb-row" });
     const info = row.createDiv({ cls: "hb-info" });
     info.createDiv({ cls: "pr-name", text: s.n });
-    info.createDiv({ cls: "pr-small", text: s.pct == null ? "Sin datos todavía" : `${s.hechos} de ${s.tocaba} · racha ${s.racha} · mejor ${s.mejor}` });
+    info.createDiv({ cls: "pr-small", text: s.pct == null ? "Sin datos todavía" : `${s.hechos} de ${s.tocaba} · racha ${s.racha} · mejor ${s.mejor} · semana ${fmtPct(s.sem)} · mes ${fmtPct(s.mes)}` });
     const bar = row.createDiv({ cls: "hb-bar" });
     const fill = bar.createDiv(); fill.style.width = (s.pct ?? 0) + "%"; fill.style.background = color(s.pct ?? 0);
     row.createDiv({ cls: "hb-pct", text: s.pct == null ? "—" : s.pct + "%" }).style.color = s.pct == null ? "" : color(s.pct);
