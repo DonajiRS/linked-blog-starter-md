@@ -1,6 +1,7 @@
 ---
 creado: 2026-12-02
 tipo: proyecto
+etiqueta: agentes
 estado: en pausa
 area: trabajo
 siguiente_paso: "Escribir en una página qué problema resuelve el sistema"
@@ -15,11 +16,19 @@ temas:
 - Terminado cuando: hay un plan aprobado con requerimientos
 
 ## ✅ Pasos
-- [ ] Escribir en una página qué problema resuelve el sistema
-- [ ] Completar los requerimientos para vendedores
+> Las tareas viven en el [[Tablero de proyectos]] con la etiqueta de este proyecto. Muévelas allá; aquí se ven solas.
+
+```tasks
+path includes 0 - Proyectos/Tablero de proyectos
+filter by function task.tags.includes('#' + query.file.property('etiqueta'))
+not done
+group by heading
+short mode
+hide task count
+```
 
 ## 🔗 Notas relacionadas
-- [[Trabajo IDEAS]] · [[CMP Análisis]]
+- [[Tablero de proyectos]] · [[Trabajo IDEAS]] · [[CMP Análisis]]
 
 ## 📝 Bitácora
 - 2026-12-02: Nota de proyecto creada a partir de notas existentes

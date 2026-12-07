@@ -1,6 +1,7 @@
 ---
 creado: 2026-12-02
 tipo: proyecto
+etiqueta: casa
 estado: en pausa
 area: casa
 siguiente_paso: "Hacer lista de muebles para el espacio nuevo de la sala"
@@ -15,14 +16,19 @@ temas:
 - Terminado cuando: cada espacio tiene sus muebles y repisas
 
 ## ✅ Pasos
-- [ ] Hacer lista de muebles para el espacio nuevo de la sala
-- [ ] Organizar el taller
-- [ ] Organizar el cuarto de máquinas
-- [ ] Agregar repisas en el cuarto
-- [ ] Organizar el baño nuevo para los gatos
+> Las tareas viven en el [[Tablero de proyectos]] con la etiqueta de este proyecto. Muévelas allá; aquí se ven solas.
+
+```tasks
+path includes 0 - Proyectos/Tablero de proyectos
+filter by function task.tags.includes('#' + query.file.property('etiqueta'))
+not done
+group by heading
+short mode
+hide task count
+```
 
 ## 🔗 Notas relacionadas
-- [[Diseño de muebles necesarios para el hogar]] · [[Pendientes]]
+- [[Tablero de proyectos]] · [[Diseño de muebles necesarios para el hogar]] · [[Pendientes]]
 
 ## 📝 Bitácora
 - 2026-12-02: Nota de proyecto creada a partir de notas existentes

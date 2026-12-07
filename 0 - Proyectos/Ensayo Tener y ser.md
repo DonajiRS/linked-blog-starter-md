@@ -1,6 +1,7 @@
 ---
 creado: 2026-12-02
 tipo: proyecto
+etiqueta: ensayo
 estado: activo
 area: escritura
 siguiente_paso: "Escribir 5 ideas clave del libro en mis palabras"
@@ -16,14 +17,19 @@ temas:
 - Terminado cuando: el ensayo está en estado pulido (y quizá publicado en el blog)
 
 ## ✅ Pasos
-- [ ] Escribir 5 ideas clave del libro en mis palabras en [[Tener y ser - Erich Fromm]]
-- [ ] Releer las notas del mapa [[Tener y ser]] y subrayar lo mejor
-- [ ] Armar un esquema del ensayo
-- [ ] Primer borrador
-- [ ] Pulir
+> Las tareas viven en el [[Tablero de proyectos]] con la etiqueta de este proyecto. Muévelas allá; aquí se ven solas.
+
+```tasks
+path includes 0 - Proyectos/Tablero de proyectos
+filter by function task.tags.includes('#' + query.file.property('etiqueta'))
+not done
+group by heading
+short mode
+hide task count
+```
 
 ## 🔗 Notas relacionadas
-- [[Tener y ser]] · [[Del tener al ser aun quedan pasos]] · [[Tener y ser - Erich Fromm]]
+- [[Tablero de proyectos]] · [[Tener y ser]] · [[Del tener al ser aun quedan pasos]] · [[Tener y ser - Erich Fromm]]
 
 ## 📝 Bitácora
 - 2026-12-02: Nota de proyecto creada a partir de notas existentes

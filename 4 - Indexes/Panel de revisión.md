@@ -47,6 +47,13 @@ const portadaUrl = p => {
   const f = app.metadataCache.getFirstLinkpathDest(ruta, p.file.path);
   return f ? app.vault.getResourcePath(f) : null;
 };
+const tablero = dv.page("0 - Proyectos/Tablero de proyectos");
+// Pasos de un proyecto: los de su nota + las tarjetas del tablero con su etiqueta (sin las ideas a futuro)
+const pasosDe = p => {
+  const et = p.etiqueta ? "#" + String(p.etiqueta).replace(/^#/, "") : null;
+  const delTablero = tablero && et ? tablero.file.tasks.where(t => (t.tags ?? []).includes(et) && !String(t.section?.subpath ?? "").includes("Ideas")).array() : [];
+  return [...p.file.tasks.array(), ...delTablero];
+};
 const fechaCorta = d => dv.date(d)?.setLocale("es").toFormat("d LLL") ?? "";
 
 // ---------- Indicadores ----------
@@ -84,8 +91,8 @@ for (const p of activos) {
   const badges = body.createDiv({ cls: "pr-badges" });
   badges.createSpan({ cls: "pr-badge pr-area", text: p.area ?? "sin área" });
 
-  const tareas = p.file.tasks;
-  const hechas = tareas.where(t => t.completed).length;
+  const tareas = pasosDe(p);
+  const hechas = tareas.filter(t => t.completed).length;
   const pct = tareas.length ? Math.round((hechas / tareas.length) * 100) : 0;
   const bar = body.createDiv({ cls: "pr-bar" });
   bar.createDiv().style.width = pct + "%";
@@ -146,6 +153,9 @@ for (const p of cerrados) {
 > [!todo]- Pasos pendientes por proyecto
 > ```tasks
 > not done
-> path includes 0 - Proyectos
-> group by filename
+> path includes 0 - Proyectos/Tablero de proyectos
+> heading does not include Ideas
+> heading does not include pausa
+> group by tags
+> short mode
 > ```

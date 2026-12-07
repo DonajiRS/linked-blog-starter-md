@@ -1,9 +1,10 @@
 ---
 creado: 2026-12-02
 tipo: proyecto
+etiqueta: cartas-porte
 estado: activo
 area: trabajo
-siguiente_paso: "A.1 AuthContext y A.3 Toasts globales"
+siguiente_paso: "B.6 Geolocalización al entregar"
 revisar: 2026-12-06
 temas:
   - "[[Trabajo]]"
@@ -15,14 +16,19 @@ temas:
 - Terminado cuando: las prioridades 1-5 están en producción
 
 ## ✅ Pasos
-- [ ] A.1 AuthContext + A.3 Toasts globales
-- [ ] B.6 Geolocalización al entregar
-- [ ] B.5 Vista móvil del chofer
-- [ ] C.10 Paginación en gestión
-- [ ] D.16 KPIs numéricos en dashboard
+> Las tareas viven en el [[Tablero de proyectos]] con la etiqueta de este proyecto. Muévelas allá; aquí se ven solas.
+
+```tasks
+path includes 0 - Proyectos/Tablero de proyectos
+filter by function task.tags.includes('#' + query.file.property('etiqueta'))
+not done
+group by heading
+short mode
+hide task count
+```
 
 ## 🔗 Notas relacionadas
-- [[Plan de cambios]] · [[Tablero de trabajo]]
+- [[Tablero de proyectos]] · [[Plan de cambios]] · [[Tablero de trabajo]]
 
 ## 📝 Bitácora
 - 2026-12-02: Nota de proyecto creada a partir de notas existentes

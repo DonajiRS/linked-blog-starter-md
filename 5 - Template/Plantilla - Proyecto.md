@@ -1,6 +1,7 @@
 ---
 creado: {{date:YYYY-MM-DD}}
 tipo: proyecto
+etiqueta: 
 estado: activo
 area: 
 portada: 
@@ -15,7 +16,16 @@ temas:
 - Terminado cuando: 
 
 ## ✅ Pasos
-- [ ] 
+> Las tareas viven en el [[Tablero de proyectos]] con la etiqueta de este proyecto. Muévelas allá; aquí se ven solas.
+
+```tasks
+path includes 0 - Proyectos/Tablero de proyectos
+filter by function task.tags.includes('#' + query.file.property('etiqueta'))
+not done
+group by heading
+short mode
+hide task count
+```
 
 ## 🔗 Notas relacionadas
 - 

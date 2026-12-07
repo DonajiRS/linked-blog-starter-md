@@ -75,6 +75,7 @@ const acciones = [
   ["📊", "Hábitos", () => app.workspace.openLinkText("Panel de hábitos", "", false)],
   ["🧭", "Panel de revisión", () => app.workspace.openLinkText("Panel de revisión", "", false)],
   ["💼", "Trabajo", () => app.workspace.openLinkText("Tablero de trabajo", "", false)],
+  ["🗂️", "Proyectos", () => app.workspace.openLinkText("Tablero de proyectos", "", false)],
   ["🗺️", "Índice", () => app.workspace.openLinkText("Índice", "", false)],
 ];
 const bar = root.createDiv({ cls: "hd-actions" });
@@ -123,7 +124,9 @@ for (const p of activos) {
   const top = body.createDiv({ cls: "hd-row" });
   top.createSpan({ cls: "hd-ico", text: ICONOS[area] ?? "📁" });
   top.createSpan({ cls: "pr-name", text: p.file.name });
-  const t = p.file.tasks, hechas = t.where(x => x.completed).length;
+  const tb = dv.page("0 - Proyectos/Tablero de proyectos"), et = p.etiqueta ? "#" + String(p.etiqueta).replace(/^#/, "") : null;
+  const t = [...p.file.tasks.array(), ...(tb && et ? tb.file.tasks.where(x => (x.tags ?? []).includes(et) && !String(x.section?.subpath ?? "").includes("Ideas")).array() : [])];
+  const hechas = t.filter(x => x.completed).length;
   const pct = t.length ? Math.round(hechas / t.length * 100) : 0;
   const b = body.createDiv({ cls: "pr-bar" }); b.createDiv().style.width = pct + "%";
   body.createDiv({ cls: "pr-small", text: `${hechas}/${t.length} pasos · ${pct}%` });

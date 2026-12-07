@@ -1,6 +1,7 @@
 ---
 creado: 2026-12-02
 tipo: proyecto
+etiqueta: folia-web
 estado: en pausa
 area: personal
 portada: "[[Folia Branch idea.png]]"
@@ -17,11 +18,19 @@ temas:
 - En pausa hasta tener los prototipos de [[Proyecto Folia]]
 
 ## ✅ Pasos
-- [ ] Definir qué secciones necesita la página
-- [ ] Elegir herramienta (Shopify, Framer, sitio propio…)
+> Las tareas viven en el [[Tablero de proyectos]] con la etiqueta de este proyecto. Muévelas allá; aquí se ven solas.
+
+```tasks
+path includes 0 - Proyectos/Tablero de proyectos
+filter by function task.tags.includes('#' + query.file.property('etiqueta'))
+not done
+group by heading
+short mode
+hide task count
+```
 
 ## 🔗 Notas relacionadas
-- [[Folia-Misión]] · [[Folia idea]]
+- [[Tablero de proyectos]] · [[Folia-Misión]] · [[Folia idea]]
 
 ## 📝 Bitácora
 - 2026-12-02: Nota de proyecto creada a partir de notas existentes
