@@ -74,6 +74,7 @@ const acciones = [
   }],
   ["📊", "Hábitos", () => app.workspace.openLinkText("Panel de hábitos", "", false)],
   ["🧭", "Panel de revisión", () => app.workspace.openLinkText("Panel de revisión", "", false)],
+  ["💼", "Trabajo", () => app.workspace.openLinkText("Tablero de trabajo", "", false)],
   ["🗺️", "Índice", () => app.workspace.openLinkText("Índice", "", false)],
 ];
 const bar = root.createDiv({ cls: "hd-actions" });
