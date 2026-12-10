@@ -28,6 +28,11 @@ kanban-plugin: board
 
 ## 💤 En pausa
 
+- [ ] Releer las notas del mapa [[Tener y ser]] y subrayar lo mejor #ensayo
+- [ ] Armar un esquema del ensayo #ensayo
+- [ ] Primer borrador #ensayo
+- [ ] Pulir #ensayo
+- [ ] Escribir 5 ideas clave del libro en mis palabras en [[Tener y ser - Erich Fromm]] #ensayo
 - [ ] Hacer lista de muebles para el espacio nuevo de la sala #casa
 - [ ] Organizar el taller #casa
 - [ ] Organizar el cuarto de máquinas #casa
@@ -53,16 +58,11 @@ kanban-plugin: board
 - [ ] Prototipar modelo Luz #folia
 - [ ] Prototipar modelo Inteligente #folia
 - [ ] Resolver la lista de "Problemas y cuestiones" de [[Folia idea]] #folia
-- [ ] Releer las notas del mapa [[Tener y ser]] y subrayar lo mejor #ensayo
-- [ ] Armar un esquema del ensayo #ensayo
-- [ ] Primer borrador #ensayo
-- [ ] Pulir #ensayo
 
 
 ## 🔨 En curso · máximo 3
 
 - [ ] Cortar la madera para el primer prototipo #folia
-- [ ] Escribir 5 ideas clave del libro en mis palabras en [[Tener y ser - Erich Fromm]] #ensayo
 - [ ] B.6 Geolocalización al entregar #cartas-porte
 
 

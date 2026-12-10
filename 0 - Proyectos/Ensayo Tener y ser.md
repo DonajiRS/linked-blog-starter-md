@@ -2,10 +2,10 @@
 creado: 2026-12-02
 tipo: proyecto
 etiqueta: ensayo
-estado: activo
+estado: en pausa
 area: escritura
 siguiente_paso: "Escribir 5 ideas clave del libro en mis palabras"
-revisar: 2026-12-06
+revisar: 2027-01-07
 temas:
   - "[[Tener y ser]]"
   - "[[Mini-essay]]"
@@ -32,6 +32,7 @@ hide task count
 - [[Tablero de proyectos]] · [[Tener y ser]] · [[Del tener al ser aun quedan pasos]] · [[Tener y ser - Erich Fromm]]
 
 ## 📝 Bitácora
+- 2026-12-10: En pausa para dar lugar a Seguridad e infraestructura de TI
 - 2026-12-02: Nota de proyecto creada a partir de notas existentes
 
 ## 🏁 Cierre (llenar al terminar o descartar)
