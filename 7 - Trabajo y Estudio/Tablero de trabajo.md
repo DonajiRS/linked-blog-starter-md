@@ -6,20 +6,14 @@ kanban-plugin: board
 
 ## 📥 Entrada
 
-- [ ] Ideas o pedidos nuevos: anótalos aquí y ordénalos después #nota
+- [ ] Problema con los formatos, intentar ver en el respaldo los archivos para recuperarlos #alpha
+- [ ] Plan para respaldos automáticos de los 3 servidores principales #infra
+- [ ] Arreglar xml sitios que puedan visualizarse en el #alpha
+- [ ] Formato cuentar por cobrar por cliente por factura #alpha
 
 
 ## 📋 Por hacer
 
-- [ ] Mandar ticket error alpha @{2026-10-01} #alpha
-- [ ] Problema timbrado adri #alpha
-- [ ] Agregar filtro por proveedor #sistema #movimientos
-- [ ] Pedidos comercial cambiar formato al mismo de pei #sistema
-- [ ] Observaciones por partida Deta_prod en cada articulo de la factura CDC #sistema
-- [ ] Quitar permisos de cambio de mes en las empresas #sistema
-- [ ] [[Servidor DOMINIO 2026-10-07]] #infra
-- [ ] Limpieza general de los equipos para octubre #soporte
-- [ ] Jean responsiva celular y pedir el otro de vuelta #soporte
 - [ ] Crear un diagrama con prioridades para nuevos proyectos de la empresa @{2026-10-01} #planeacion
 - [ ] Factible cargar QR de productos con celular y pistola lectora @{2026-10-02} #investigar
 
@@ -27,7 +21,6 @@ kanban-plugin: board
 ## 🔨 En curso · máximo 3
 
 - [ ] Añadir proxy a docker y configurarlo #infra
-- [ ] Agregar correo a gabriel #soporte
 
 
 ## ⏳ Esperando a alguien
@@ -37,10 +30,24 @@ kanban-plugin: board
 ## ✅ Hecho
 
 **Complete**
+- [x] Cambiar las interfaces del apartado de producción para que quede mas coherente con la identidad visual ✅ 2026-12-11
+	Usuarios, Vehículos, Cartas porte, todo lo de almacen. 
+	#sistema #cartas-porte
+- [x] Jean responsiva celular y pedir el otro de vuelta #soporte ✅ 2026-12-11
+- [x] Limpieza general de los equipos para octubre #soporte ✅ 2026-12-07
+- [x] [[Servidor DOMINIO 2026-10-07]] #infra ✅ 2026-12-07
+- [x] Quitar permisos de cambio de mes en las empresas #sistema ✅ 2026-12-07
+- [x] Observaciones por partida Deta_prod en cada articulo de la factura CDC #sistema ✅ 2026-12-07
+- [x] Pedidos comercial cambiar formato al mismo de pei #sistema ✅ 2026-12-07
+- [x] Agregar filtro por proveedor #sistema #movimientos ✅ 2026-12-07
+- [x] Problema timbrado adri #alpha ✅ 2026-12-07
+- [x] Mandar ticket error alpha @{2026-10-01} #alpha ✅ 2026-12-07
+- [x] Agregar correo a gabriel #soporte ✅ 2026-12-07
 
 
 ## 🗑️ Cancelado
 
+- [ ] Ideas o pedidos nuevos: anótalos aquí y ordénalos después #nota
 - [ ] Limpiar computadora cesar @{2026-10-08} #soporte
 - [ ] Codigos de barra #alpha
 - [ ] Agregar logica para poder conectar una carta porte de tipo paqueteria a otra carta porte para que aparezca en el mapa #sistema #cartas-porte
@@ -88,9 +95,6 @@ kanban-plugin: board
 - [x] Modificar la materia prima con la que se hace un subproducto en producción #sistema #produccion
 - [x] Pagos especiales para choferes especificos #sistema #pagos
 - [x] Problema con categoria ciudad checar que no sobre escriba el pago por categoria de ruta #sistema #pagos
-
-
-
 
 %% kanban:settings
 ```
